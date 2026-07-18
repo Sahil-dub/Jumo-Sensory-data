@@ -1,0 +1,6 @@
+[core]
+    remote = r2
+['remote "r2"']
+    url = s3://jumo-data/dvc
+    endpointurl = https://374dd9b66278b48a19cdeeb1eca0925e.r2.cloudflarestorage.com
+    region = auto

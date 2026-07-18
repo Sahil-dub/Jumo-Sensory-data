@@ -1,0 +1,1540 @@
+schema: '2.0'
+stages:
+  build_canonical:
+    cmd: python build_canonical.py --source csv --src-csv full_data.csv 
+      --out-dir Outputs
+    deps:
+    - path: build_canonical.py
+      hash: md5
+      md5: cf1e31cf5ea66a5420ac4d79b80f5049
+      size: 13321
+    - path: full_data.csv
+      hash: md5
+      md5: 106a3ee6014a9f7181dca6f09d9eaeb1
+      size: 68335538
+    outs:
+    - path: Outputs/column_roles.csv
+      hash: md5
+      md5: d3b003747e001630667cd23f85b6a870
+      size: 26545
+    - path: Outputs/data_contract.md
+      hash: md5
+      md5: f290114263cb5bf2ba0b29004155b45b
+      size: 2349
+    - path: Outputs/modeling_table.csv
+      hash: md5
+      md5: 3859ae012a9d1b2794ec33a848e6a993
+      size: 70831520
+  add_flags:
+    cmd: python src/step02_add_flags.py --in Outputs/modeling_table.csv --out 
+      Outputs/modeling_table_flagged.csv
+    deps:
+    - path: Outputs/modeling_table.csv
+      hash: md5
+      md5: 3859ae012a9d1b2794ec33a848e6a993
+      size: 70831520
+    - path: src/flags.py
+      hash: md5
+      md5: df103749ffb3f00f914b7ed01fb24d9a
+      size: 2261
+    - path: src/jumo_utils.py
+      hash: md5
+      md5: 95a96446838195f92ba740ed37f8d6ae
+      size: 793
+    - path: src/step02_add_flags.py
+      hash: md5
+      md5: 26cd79b689e61a5b2bfe5b66b0983dca
+      size: 1544
+    outs:
+    - path: Outputs/modeling_table_flagged.csv
+      hash: md5
+      md5: 8bb4eb20e2c99363021c2895946d5765
+      size: 72188225
+  split_by_type:
+    cmd: python src/step03_split_by_type.py --in 
+      Outputs/modeling_table_flagged.csv --out-dir Outputs/by_type
+    deps:
+    - path: Outputs/modeling_table_flagged.csv
+      hash: md5
+      md5: 8bb4eb20e2c99363021c2895946d5765
+      size: 72188225
+    - path: src/jumo_utils.py
+      hash: md5
+      md5: 95a96446838195f92ba740ed37f8d6ae
+      size: 793
+    - path: src/split_by_type.py
+      hash: md5
+      md5: b27f3e680ba49c63642f4c267b00d30c
+      size: 1760
+    - path: src/step03_split_by_type.py
+      hash: md5
+      md5: dcb5728bb66a441b35534a9e144dd3fb
+      size: 1792
+    outs:
+    - path: Outputs/by_type/PCA_raw.csv
+      hash: md5
+      md5: 7ac6a5ae633b69f110b006d0c85a59e8
+      size: 36125185
+    - path: Outputs/by_type/PCF_raw.csv
+      hash: md5
+      md5: a53d4ec63017c2c7733430463e6071c1
+      size: 80969
+    - path: Outputs/by_type/PCKL_raw.csv
+      hash: md5
+      md5: 657d69d441685d36760f1a16be5f52c2
+      size: 1040274
+    - path: Outputs/by_type/PCS_raw.csv
+      hash: md5
+      md5: 34c447fa68087268c03337fea947cf4e
+      size: 34955842
+  features_PCA:
+    cmd: python src/step04_features.py --in Outputs/by_type/PCA_raw.csv --roles 
+      Outputs/column_roles.csv --out-dir Outputs/by_type --group PCA
+    deps:
+    - path: Outputs/by_type/PCA_raw.csv
+      hash: md5
+      md5: 7ac6a5ae633b69f110b006d0c85a59e8
+      size: 36125185
+    - path: Outputs/column_roles.csv
+      hash: md5
+      md5: d3b003747e001630667cd23f85b6a870
+      size: 26545
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: 261e7ae863998dd0cfc006f5cf7d3da0
+      size: 4265
+    - path: src/jumo_utils.py
+      hash: md5
+      md5: 95a96446838195f92ba740ed37f8d6ae
+      size: 793
+    - path: src/step04_features.py
+      hash: md5
+      md5: acb1df06eb5f6c6c44ae0e7916a0a13a
+      size: 4903
+    outs:
+    - path: Outputs/by_type/PCA_feature_audit.json
+      hash: md5
+      md5: 8cfc26beacf5c1474f3855765addde6b
+      size: 436
+    - path: Outputs/by_type/PCA_features.csv
+      hash: md5
+      md5: f81f6a0044e1f3557f868ad7f23f35b5
+      size: 2351845
+    - path: Outputs/by_type/PCA_split_index.csv
+      hash: md5
+      md5: 041d047e2a91c5cf556506f1f66614fc
+      size: 25734
+  features_PCS:
+    cmd: python src/step04_features.py --in Outputs/by_type/PCS_raw.csv --roles 
+      Outputs/column_roles.csv --out-dir Outputs/by_type --group PCS
+    deps:
+    - path: Outputs/by_type/PCS_raw.csv
+      hash: md5
+      md5: 34c447fa68087268c03337fea947cf4e
+      size: 34955842
+    - path: Outputs/column_roles.csv
+      hash: md5
+      md5: d3b003747e001630667cd23f85b6a870
+      size: 26545
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: 261e7ae863998dd0cfc006f5cf7d3da0
+      size: 4265
+    - path: src/jumo_utils.py
+      hash: md5
+      md5: 95a96446838195f92ba740ed37f8d6ae
+      size: 793
+    - path: src/step04_features.py
+      hash: md5
+      md5: acb1df06eb5f6c6c44ae0e7916a0a13a
+      size: 4903
+    outs:
+    - path: Outputs/by_type/PCS_feature_audit.json
+      hash: md5
+      md5: 7785bd04bb37e38f0647611f97cd9472
+      size: 435
+    - path: Outputs/by_type/PCS_features.csv
+      hash: md5
+      md5: e3ee1f67d3b89baf69941a2f81f192d2
+      size: 2191752
+    - path: Outputs/by_type/PCS_split_index.csv
+      hash: md5
+      md5: 514939ebc8757daca9f080286294e6b4
+      size: 9659
+  features_PCKL:
+    cmd: python src/step04_features.py --in Outputs/by_type/PCKL_raw.csv --roles
+      Outputs/column_roles.csv --out-dir Outputs/by_type --group PCKL
+    deps:
+    - path: Outputs/by_type/PCKL_raw.csv
+      hash: md5
+      md5: 657d69d441685d36760f1a16be5f52c2
+      size: 1040274
+    - path: Outputs/column_roles.csv
+      hash: md5
+      md5: d3b003747e001630667cd23f85b6a870
+      size: 26545
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: 261e7ae863998dd0cfc006f5cf7d3da0
+      size: 4265
+    - path: src/jumo_utils.py
+      hash: md5
+      md5: 95a96446838195f92ba740ed37f8d6ae
+      size: 793
+    - path: src/step04_features.py
+      hash: md5
+      md5: acb1df06eb5f6c6c44ae0e7916a0a13a
+      size: 4903
+    outs:
+    - path: Outputs/by_type/PCKL_feature_audit.json
+      hash: md5
+      md5: cba2de61e9cb0e62f2f8906d83274ec4
+      size: 430
+    - path: Outputs/by_type/PCKL_features.csv
+      hash: md5
+      md5: 2fbaac8cb4314bca411c0b5165def77c
+      size: 62153
+    - path: Outputs/by_type/PCKL_split_index.csv
+      hash: md5
+      md5: e60b82296a57d471af219690d609d04e
+      size: 896
+  per_config_model:
+    cmd: python src/step05b_per_config_model.py --feat-dir Outputs/by_type 
+      --out-dir Outputs/models
+    deps:
+    - path: Outputs/by_type/PCA_features.csv
+      hash: md5
+      md5: f81f6a0044e1f3557f868ad7f23f35b5
+      size: 2351845
+    - path: Outputs/by_type/PCA_split_index.csv
+      hash: md5
+      md5: 041d047e2a91c5cf556506f1f66614fc
+      size: 25734
+    - path: Outputs/by_type/PCKL_features.csv
+      hash: md5
+      md5: 2fbaac8cb4314bca411c0b5165def77c
+      size: 62153
+    - path: Outputs/by_type/PCKL_split_index.csv
+      hash: md5
+      md5: e60b82296a57d471af219690d609d04e
+      size: 896
+    - path: Outputs/by_type/PCS_features.csv
+      hash: md5
+      md5: e3ee1f67d3b89baf69941a2f81f192d2
+      size: 2191752
+    - path: Outputs/by_type/PCS_split_index.csv
+      hash: md5
+      md5: 514939ebc8757daca9f080286294e6b4
+      size: 9659
+    - path: Outputs/models/PCA_RandomForest_config_metrics.csv
+      hash: md5
+      md5: 2fd33d29a9fee3c7a2bb9a002d87a767
+      size: 1582
+    - path: Outputs/models/PCA_Ridge_config_metrics.csv
+      hash: md5
+      md5: 9a862bfc7c7a8c690fe7c749c0a6857f
+      size: 1578
+    - path: Outputs/models/PCKL_RandomForest_config_metrics.csv
+      hash: md5
+      md5: f6c7a1ae1436efa96c72c7eaeb1d90a5
+      size: 158
+    - path: Outputs/models/PCKL_Ridge_config_metrics.csv
+      hash: md5
+      md5: 5cb03cfe43c7389ba30bd8237962d69b
+      size: 158
+    - path: Outputs/models/PCS_RandomForest_config_metrics.csv
+      hash: md5
+      md5: 56cdff577d176fab731f7aa3e47d632b
+      size: 636
+    - path: Outputs/models/PCS_Ridge_config_metrics.csv
+      hash: md5
+      md5: 1f985d8c0588a26e6e04bd4c091ca16d
+      size: 640
+    - path: src/jumo_utils.py
+      hash: md5
+      md5: 95a96446838195f92ba740ed37f8d6ae
+      size: 793
+    - path: src/mlops_utils.py
+      hash: md5
+      md5: 6c09d312e0631d93e92a3ba214c6e315
+      size: 722
+    - path: src/modeling.py
+      hash: md5
+      md5: 3c247648e9d2b310eeabacf84943f89d
+      size: 6656
+    - path: src/step05b_per_config_model.py
+      hash: md5
+      md5: 6e0b5eeb17cb32e155bd3bb523a7c412
+      size: 11636
+    outs:
+    - path: Outputs/models/standalone_vs_pooled.csv
+      hash: md5
+      md5: eaa6b25fc5c7d935a096ec5f01fec278
+      size: 703
+  per_type_model:
+    cmd: python src/step05_per_type_model.py --feat-dir Outputs/by_type 
+      --out-dir Outputs/models
+    deps:
+    - path: Outputs/by_type/PCA_features.csv
+      hash: md5
+      md5: f81f6a0044e1f3557f868ad7f23f35b5
+      size: 2351845
+    - path: Outputs/by_type/PCA_split_index.csv
+      hash: md5
+      md5: 041d047e2a91c5cf556506f1f66614fc
+      size: 25734
+    - path: Outputs/by_type/PCKL_features.csv
+      hash: md5
+      md5: 2fbaac8cb4314bca411c0b5165def77c
+      size: 62153
+    - path: Outputs/by_type/PCKL_split_index.csv
+      hash: md5
+      md5: e60b82296a57d471af219690d609d04e
+      size: 896
+    - path: Outputs/by_type/PCS_features.csv
+      hash: md5
+      md5: e3ee1f67d3b89baf69941a2f81f192d2
+      size: 2191752
+    - path: Outputs/by_type/PCS_split_index.csv
+      hash: md5
+      md5: 514939ebc8757daca9f080286294e6b4
+      size: 9659
+    - path: src/jumo_utils.py
+      hash: md5
+      md5: 95a96446838195f92ba740ed37f8d6ae
+      size: 793
+    - path: src/mlops_utils.py
+      hash: md5
+      md5: 6c09d312e0631d93e92a3ba214c6e315
+      size: 722
+    - path: src/modeling.py
+      hash: md5
+      md5: 3c247648e9d2b310eeabacf84943f89d
+      size: 6656
+    - path: src/step05_per_type_model.py
+      hash: md5
+      md5: 1db403ef7af189fff47596f1ef3540d7
+      size: 8637
+    outs:
+    - path: Outputs/models/PCA_RandomForest_config_metrics.csv
+      hash: md5
+      md5: 2fd33d29a9fee3c7a2bb9a002d87a767
+      size: 1582
+    - path: Outputs/models/PCA_Ridge_config_metrics.csv
+      hash: md5
+      md5: 9a862bfc7c7a8c690fe7c749c0a6857f
+      size: 1578
+    - path: Outputs/models/PCKL_RandomForest_config_metrics.csv
+      hash: md5
+      md5: f6c7a1ae1436efa96c72c7eaeb1d90a5
+      size: 158
+    - path: Outputs/models/PCKL_Ridge_config_metrics.csv
+      hash: md5
+      md5: 5cb03cfe43c7389ba30bd8237962d69b
+      size: 158
+    - path: Outputs/models/PCS_RandomForest_config_metrics.csv
+      hash: md5
+      md5: 56cdff577d176fab731f7aa3e47d632b
+      size: 636
+    - path: Outputs/models/PCS_Ridge_config_metrics.csv
+      hash: md5
+      md5: 1f985d8c0588a26e6e04bd4c091ca16d
+      size: 640
+    - path: Outputs/models/per_type_summary.json
+      hash: md5
+      md5: c632bdf262ad0f6ea3da5ae044665d48
+      size: 2912
+  nctr_recommend:
+    cmd: python src/step07_nctr_recommend.py --feat-dir Outputs/by_type 
+      --out-dir Outputs/models --model Ridge
+    deps:
+    - path: Outputs/by_type/PCA_features.csv
+      hash: md5
+      md5: f81f6a0044e1f3557f868ad7f23f35b5
+      size: 2351845
+    - path: Outputs/by_type/PCA_split_index.csv
+      hash: md5
+      md5: 041d047e2a91c5cf556506f1f66614fc
+      size: 25734
+    - path: Outputs/by_type/PCKL_features.csv
+      hash: md5
+      md5: 2fbaac8cb4314bca411c0b5165def77c
+      size: 62153
+    - path: Outputs/by_type/PCKL_split_index.csv
+      hash: md5
+      md5: e60b82296a57d471af219690d609d04e
+      size: 896
+    - path: Outputs/by_type/PCS_features.csv
+      hash: md5
+      md5: e3ee1f67d3b89baf69941a2f81f192d2
+      size: 2191752
+    - path: Outputs/by_type/PCS_split_index.csv
+      hash: md5
+      md5: 514939ebc8757daca9f080286294e6b4
+      size: 9659
+    - path: src/jumo_utils.py
+      hash: md5
+      md5: 95a96446838195f92ba740ed37f8d6ae
+      size: 793
+    - path: src/mlops_utils.py
+      hash: md5
+      md5: 6c09d312e0631d93e92a3ba214c6e315
+      size: 722
+    - path: src/modeling.py
+      hash: md5
+      md5: 3c247648e9d2b310eeabacf84943f89d
+      size: 6656
+    - path: src/step07_nctr_recommend.py
+      hash: md5
+      md5: 5dce1287cdd8c9f92e14f4d443adddbd
+      size: 14475
+    outs:
+    - path: Outputs/models/PCA_nctr_recommendations.csv
+      hash: md5
+      md5: 606916c957fe824999d4cb727dc82b27
+      size: 450739
+    - path: Outputs/models/PCA_nctr_recommendations_by_order.csv
+      hash: md5
+      md5: 9200f130f658c21bd22921b48f108b02
+      size: 10381
+    - path: Outputs/models/PCKL_nctr_recommendations.csv
+      hash: md5
+      md5: 631ae6bd6b97ec48cc5d7456005dce75
+      size: 3144
+    - path: Outputs/models/PCKL_nctr_recommendations_by_order.csv
+      hash: md5
+      md5: e4a09379eeed021935bc0c22dc47a1ca
+      size: 196
+    - path: Outputs/models/PCS_nctr_recommendations.csv
+      hash: md5
+      md5: 954542af9bc4f627ae4df0ffc4d6a9ef
+      size: 474188
+    - path: Outputs/models/PCS_nctr_recommendations_by_order.csv
+      hash: md5
+      md5: 9c1a4c5a5c50939dbfe5c6650590397d
+      size: 5360
+    - path: Outputs/models/nctr_recommendation_summary.json
+      hash: md5
+      md5: ccbc27d68494b1ed5589e36e3655ab97
+      size: 1631
+  explainability:
+    cmd: python src/step06_explainability.py --feat-dir Outputs/by_type 
+      --out-dir Outputs/models
+    deps:
+    - path: Outputs/by_type/PCA_features.csv
+      hash: md5
+      md5: f81f6a0044e1f3557f868ad7f23f35b5
+      size: 2351845
+    - path: Outputs/by_type/PCA_split_index.csv
+      hash: md5
+      md5: 041d047e2a91c5cf556506f1f66614fc
+      size: 25734
+    - path: Outputs/by_type/PCKL_features.csv
+      hash: md5
+      md5: 2fbaac8cb4314bca411c0b5165def77c
+      size: 62153
+    - path: Outputs/by_type/PCKL_split_index.csv
+      hash: md5
+      md5: e60b82296a57d471af219690d609d04e
+      size: 896
+    - path: Outputs/by_type/PCS_features.csv
+      hash: md5
+      md5: e3ee1f67d3b89baf69941a2f81f192d2
+      size: 2191752
+    - path: Outputs/by_type/PCS_split_index.csv
+      hash: md5
+      md5: 514939ebc8757daca9f080286294e6b4
+      size: 9659
+    - path: src/jumo_utils.py
+      hash: md5
+      md5: 95a96446838195f92ba740ed37f8d6ae
+      size: 793
+    - path: src/mlops_utils.py
+      hash: md5
+      md5: 6c09d312e0631d93e92a3ba214c6e315
+      size: 722
+    - path: src/modeling.py
+      hash: md5
+      md5: 3c247648e9d2b310eeabacf84943f89d
+      size: 6656
+    - path: src/step06_explainability.py
+      hash: md5
+      md5: 4e9056a2975bd5726cdd4dc4f7da45c3
+      size: 12543
+    outs:
+    - path: Outputs/models/PCA_RandomForest_shap_importance.csv
+      hash: md5
+      md5: cbe889271b2a541e595f382f77542d19
+      size: 276
+    - path: Outputs/models/PCA_Ridge_coef_importance.csv
+      hash: md5
+      md5: 4593848efc15819dd8cb60524fc40ca5
+      size: 118
+    - path: Outputs/models/PCA_Ridge_shap_importance.csv
+      hash: md5
+      md5: 5b1d3b605350e2fc0197585e25743ed7
+      size: 274
+    - path: Outputs/models/PCKL_RandomForest_shap_importance.csv
+      hash: md5
+      md5: 258e782058171606228ba995fa3b4f4a
+      size: 276
+    - path: Outputs/models/PCKL_Ridge_coef_importance.csv
+      hash: md5
+      md5: d34c29001332ff20787e83e9754597af
+      size: 122
+    - path: Outputs/models/PCKL_Ridge_shap_importance.csv
+      hash: md5
+      md5: ff386535a2530c60d73f58acfddba749
+      size: 275
+    - path: Outputs/models/PCS_RandomForest_shap_importance.csv
+      hash: md5
+      md5: 38205391ea28fadc20abcdae54a6aea5
+      size: 270
+    - path: Outputs/models/PCS_Ridge_coef_importance.csv
+      hash: md5
+      md5: 9807963a8da34aed0160765843007446
+      size: 122
+    - path: Outputs/models/PCS_Ridge_shap_importance.csv
+      hash: md5
+      md5: 4f7a0b8e81d8f8026d653b6982f5b54b
+      size: 274
+    - path: Outputs/models/explainability_summary.json
+      hash: md5
+      md5: 0f03f166ba6fd2ed9105198dd169cfbf
+      size: 6937
+  optionA_uncertainty:
+    cmd: python src/step07c_optionA_uncertainty.py --feat-dir Outputs/by_type 
+      --out-dir Outputs/models
+    deps:
+    - path: Outputs/by_type/PCA_features.csv
+      hash: md5
+      md5: f81f6a0044e1f3557f868ad7f23f35b5
+      size: 2351845
+    - path: Outputs/by_type/PCKL_features.csv
+      hash: md5
+      md5: 2fbaac8cb4314bca411c0b5165def77c
+      size: 62153
+    - path: Outputs/by_type/PCS_features.csv
+      hash: md5
+      md5: e3ee1f67d3b89baf69941a2f81f192d2
+      size: 2191752
+    - path: src/modeling.py
+      hash: md5
+      md5: 3c247648e9d2b310eeabacf84943f89d
+      size: 6656
+    - path: src/step05c_nctr_model.py
+      hash: md5
+      md5: edfa03a2949809c3cf19c45e2b3b3f3b
+      size: 9951
+    - path: src/step07c_optionA_uncertainty.py
+      hash: md5
+      md5: 1124e14ae63dba60d630b9629802a5ba
+      size: 10283
+    outs:
+    - path: Outputs/models/PCA_optionA_recommendations_banded.csv
+      hash: md5
+      md5: db9581bea3fa4c0f8d3250d23f8c179c
+      size: 369498
+    - path: Outputs/models/PCA_optionA_uncertainty.csv
+      hash: md5
+      md5: c68e9c43948c5eda5cc639cdb124927d
+      size: 1077
+    - path: Outputs/models/PCS_optionA_recommendations_banded.csv
+      hash: md5
+      md5: 26e90d854481b4b7a478e2939016baa9
+      size: 393758
+    - path: Outputs/models/PCS_optionA_uncertainty.csv
+      hash: md5
+      md5: 47ce9ab896be3aeab323de4d22860d7e
+      size: 436
+    - path: Outputs/models/optionA_uncertainty_summary.json
+      hash: md5
+      md5: 64365538703bc0b76f4658d2c33f4e4f
+      size: 1159
+  optionA_explainability:
+    cmd: python src/step06c_optionA_explainability.py --feat-dir Outputs/by_type
+      --out-dir Outputs/models
+    deps:
+    - path: Outputs/by_type/PCA_features.csv
+      hash: md5
+      md5: f81f6a0044e1f3557f868ad7f23f35b5
+      size: 2351845
+    - path: Outputs/by_type/PCKL_features.csv
+      hash: md5
+      md5: 2fbaac8cb4314bca411c0b5165def77c
+      size: 62153
+    - path: Outputs/by_type/PCS_features.csv
+      hash: md5
+      md5: e3ee1f67d3b89baf69941a2f81f192d2
+      size: 2191752
+    - path: src/modeling.py
+      hash: md5
+      md5: 3c247648e9d2b310eeabacf84943f89d
+      size: 6656
+    - path: src/step05c_nctr_model.py
+      hash: md5
+      md5: edfa03a2949809c3cf19c45e2b3b3f3b
+      size: 9951
+    - path: src/step06c_optionA_explainability.py
+      hash: md5
+      md5: 305a3a5105112198c1401ab0f6314e73
+      size: 7799
+    outs:
+    - path: Outputs/models/PCA_optionA_coef_importance.csv
+      hash: md5
+      md5: 4d99d395c663f7aee97e5686e1987a04
+      size: 86
+    - path: Outputs/models/PCA_optionA_shap_importance.csv
+      hash: md5
+      md5: a1f289bba85b2054c7abcb910c3925dd
+      size: 212
+    - path: Outputs/models/PCKL_optionA_coef_importance.csv
+      hash: md5
+      md5: f46ea081ecabbe738653033d15b6dc00
+      size: 87
+    - path: Outputs/models/PCKL_optionA_shap_importance.csv
+      hash: md5
+      md5: 4221496f882e7b5944dbb0b14c643620
+      size: 212
+    - path: Outputs/models/PCS_optionA_coef_importance.csv
+      hash: md5
+      md5: 278a1e53933d05cb68660e97a0678604
+      size: 87
+    - path: Outputs/models/PCS_optionA_shap_importance.csv
+      hash: md5
+      md5: 25a0f7fee2a9fc167e87879acb97d3b8
+      size: 209
+    - path: Outputs/models/optionA_explainability_summary.json
+      hash: md5
+      md5: 53032fb196ca69bffdc7d9b22e1a4fb2
+      size: 2856
+  optionA_nctr_model:
+    cmd: python src/step05c_nctr_model.py --feat-dir Outputs/by_type --out-dir 
+      Outputs/models
+    deps:
+    - path: Outputs/by_type/PCA_features.csv
+      hash: md5
+      md5: f81f6a0044e1f3557f868ad7f23f35b5
+      size: 2351845
+    - path: Outputs/by_type/PCA_split_index.csv
+      hash: md5
+      md5: 041d047e2a91c5cf556506f1f66614fc
+      size: 25734
+    - path: Outputs/by_type/PCKL_features.csv
+      hash: md5
+      md5: 2fbaac8cb4314bca411c0b5165def77c
+      size: 62153
+    - path: Outputs/by_type/PCKL_split_index.csv
+      hash: md5
+      md5: e60b82296a57d471af219690d609d04e
+      size: 896
+    - path: Outputs/by_type/PCS_features.csv
+      hash: md5
+      md5: e3ee1f67d3b89baf69941a2f81f192d2
+      size: 2191752
+    - path: Outputs/by_type/PCS_split_index.csv
+      hash: md5
+      md5: 514939ebc8757daca9f080286294e6b4
+      size: 9659
+    - path: src/jumo_utils.py
+      hash: md5
+      md5: 95a96446838195f92ba740ed37f8d6ae
+      size: 793
+    - path: src/modeling.py
+      hash: md5
+      md5: 3c247648e9d2b310eeabacf84943f89d
+      size: 6656
+    - path: src/step05c_nctr_model.py
+      hash: md5
+      md5: edfa03a2949809c3cf19c45e2b3b3f3b
+      size: 9951
+    outs:
+    - path: Outputs/models/PCA_optionA_metrics.csv
+      hash: md5
+      md5: 8f5362d058917f5d32bb675af857bc8a
+      size: 435
+    - path: Outputs/models/PCA_optionA_per_config.csv
+      hash: md5
+      md5: ea5e0cbe4fdd1653972b5417795c3a82
+      size: 1101
+    - path: Outputs/models/PCA_optionA_predictions.csv
+      hash: md5
+      md5: 422c4e8417eb79f153719f8fcae16855
+      size: 147904
+    - path: Outputs/models/PCKL_optionA_metrics.csv
+      hash: md5
+      md5: 5a9d5247617eb2a8876b0264df239e15
+      size: 404
+    - path: Outputs/models/PCKL_optionA_per_config.csv
+      hash: md5
+      md5: cfed3e886d835f57a0cd5bb8f29d155f
+      size: 105
+    - path: Outputs/models/PCKL_optionA_predictions.csv
+      hash: md5
+      md5: f0c1b8a21195dcd54bb91a472c524df5
+      size: 1175
+    - path: Outputs/models/PCS_optionA_metrics.csv
+      hash: md5
+      md5: 7ef01634b1e76dbeab9485330de00b79
+      size: 439
+    - path: Outputs/models/PCS_optionA_per_config.csv
+      hash: md5
+      md5: 108532329f66cb5e6ba6278153b8e027
+      size: 446
+    - path: Outputs/models/PCS_optionA_predictions.csv
+      hash: md5
+      md5: dfa86965c9d67416ce3ea16aef3fa57b
+      size: 157060
+    - path: Outputs/models/optionA_nctr_summary.json
+      hash: md5
+      md5: 169138d23a3dd8c0c1904e6f3e0ea503
+      size: 8975
+  shift_model:
+    cmd: python src/step04b_shift_model.py --feat-dir Outputs/by_type --table 
+      Outputs/modeling_table_flagged.csv --out-dir Outputs/models
+    deps:
+    - path: Outputs/by_type/PCA_features.csv
+      hash: md5
+      md5: f81f6a0044e1f3557f868ad7f23f35b5
+      size: 2351845
+    - path: Outputs/by_type/PCA_split_index.csv
+      hash: md5
+      md5: 041d047e2a91c5cf556506f1f66614fc
+      size: 25734
+    - path: Outputs/by_type/PCKL_features.csv
+      hash: md5
+      md5: 2fbaac8cb4314bca411c0b5165def77c
+      size: 62153
+    - path: Outputs/by_type/PCKL_split_index.csv
+      hash: md5
+      md5: e60b82296a57d471af219690d609d04e
+      size: 896
+    - path: Outputs/by_type/PCS_features.csv
+      hash: md5
+      md5: e3ee1f67d3b89baf69941a2f81f192d2
+      size: 2191752
+    - path: Outputs/by_type/PCS_split_index.csv
+      hash: md5
+      md5: 514939ebc8757daca9f080286294e6b4
+      size: 9659
+    - path: Outputs/modeling_table_flagged.csv
+      hash: md5
+      md5: 8bb4eb20e2c99363021c2895946d5765
+      size: 72188225
+    - path: src/jumo_utils.py
+      hash: md5
+      md5: 95a96446838195f92ba740ed37f8d6ae
+      size: 793
+    - path: src/modeling.py
+      hash: md5
+      md5: 3c247648e9d2b310eeabacf84943f89d
+      size: 6656
+    - path: src/step04b_shift_model.py
+      hash: md5
+      md5: a5ce0e1e74eecb281355eb849d399ea9
+      size: 8797
+    outs:
+    - path: Outputs/models/PCA_shift_metrics.csv
+      hash: md5
+      md5: d3f30c448514192a86442014e5a0d6a3
+      size: 267
+    - path: Outputs/models/PCA_shift_predictions.csv
+      hash: md5
+      md5: 037a6a4a9acd8654ece3797201fc496b
+      size: 66141
+    - path: Outputs/models/PCKL_shift_metrics.csv
+      hash: md5
+      md5: feebe59bcc87d5eecc2575a3953c9be9
+      size: 267
+    - path: Outputs/models/PCKL_shift_predictions.csv
+      hash: md5
+      md5: 477b19d46b560bfba4390719253a73ee
+      size: 3199
+    - path: Outputs/models/PCS_shift_metrics.csv
+      hash: md5
+      md5: 4de9a253ac41f11d45559df97e906e29
+      size: 309
+    - path: Outputs/models/PCS_shift_predictions.csv
+      hash: md5
+      md5: e3ab9f8aa352ea70a496ab5283309e31
+      size: 44408
+    - path: Outputs/models/shift_model_summary.json
+      hash: md5
+      md5: 5978ffe059d12674ad478a8ca064404a
+      size: 1852
+  pckl_fixed_value:
+    cmd: python src/step05d_pckl_fixed_value.py --feat-dir Outputs/by_type 
+      --out-dir Outputs/models
+    deps:
+    - path: Outputs/by_type/PCKL_features.csv
+      hash: md5
+      md5: 2fbaac8cb4314bca411c0b5165def77c
+      size: 62153
+    - path: Outputs/by_type/PCKL_split_index.csv
+      hash: md5
+      md5: e60b82296a57d471af219690d609d04e
+      size: 896
+    - path: src/jumo_utils.py
+      hash: md5
+      md5: 95a96446838195f92ba740ed37f8d6ae
+      size: 793
+    - path: src/step05d_pckl_fixed_value.py
+      hash: md5
+      md5: 6841a7adcd568ceb90c4d43be7acc4d8
+      size: 7011
+    outs:
+    - path: Outputs/models/PCKL_fixed_nctr.csv
+      hash: md5
+      md5: f247a346bd379ace4dc7aef1c2926b6a
+      size: 249
+    - path: Outputs/models/PCKL_fixed_value_summary.json
+      hash: md5
+      md5: 488aaa5079e8dc15c69a95a4aa079332
+      size: 799
+    - path: Outputs/models/PCKL_ml_trigger_status.csv
+      hash: md5
+      md5: 52a292a3ae84727cf5dbeb9764e2123c
+      size: 151
+  nctr_to_sel:
+    cmd: python src/analysis_nctr_to_sel.py --feat-dir Outputs/by_type --out-dir
+      Outputs/models
+    deps:
+    - path: Outputs/by_type/PCA_features.csv
+      hash: md5
+      md5: f81f6a0044e1f3557f868ad7f23f35b5
+      size: 2351845
+    - path: Outputs/by_type/PCA_split_index.csv
+      hash: md5
+      md5: 041d047e2a91c5cf556506f1f66614fc
+      size: 25734
+    - path: Outputs/by_type/PCKL_features.csv
+      hash: md5
+      md5: 2fbaac8cb4314bca411c0b5165def77c
+      size: 62153
+    - path: Outputs/by_type/PCKL_split_index.csv
+      hash: md5
+      md5: e60b82296a57d471af219690d609d04e
+      size: 896
+    - path: Outputs/by_type/PCS_features.csv
+      hash: md5
+      md5: e3ee1f67d3b89baf69941a2f81f192d2
+      size: 2191752
+    - path: Outputs/by_type/PCS_split_index.csv
+      hash: md5
+      md5: 514939ebc8757daca9f080286294e6b4
+      size: 9659
+    - path: src/analysis_nctr_to_sel.py
+      hash: md5
+      md5: ce42eb390f7a1748f677bcafb9c41409
+      size: 4438
+    - path: src/jumo_utils.py
+      hash: md5
+      md5: 95a96446838195f92ba740ed37f8d6ae
+      size: 793
+    outs:
+    - path: Outputs/models/nctr_to_sel_summary.json
+      hash: md5
+      md5: f98d15312503457fe384c0f90249ee81
+      size: 636
+  tolerance_class:
+    cmd: python src/step09_tolerance_class.py --feat-dir Outputs/by_type 
+      --out-dir Outputs/models
+    deps:
+    - path: Outputs/by_type/PCA_features.csv
+      hash: md5
+      md5: f81f6a0044e1f3557f868ad7f23f35b5
+      size: 2351845
+    - path: Outputs/by_type/PCA_split_index.csv
+      hash: md5
+      md5: 041d047e2a91c5cf556506f1f66614fc
+      size: 25734
+    - path: Outputs/by_type/PCKL_features.csv
+      hash: md5
+      md5: 2fbaac8cb4314bca411c0b5165def77c
+      size: 62153
+    - path: Outputs/by_type/PCKL_split_index.csv
+      hash: md5
+      md5: e60b82296a57d471af219690d609d04e
+      size: 896
+    - path: Outputs/by_type/PCS_features.csv
+      hash: md5
+      md5: e3ee1f67d3b89baf69941a2f81f192d2
+      size: 2191752
+    - path: Outputs/by_type/PCS_split_index.csv
+      hash: md5
+      md5: 514939ebc8757daca9f080286294e6b4
+      size: 9659
+    - path: src/jumo_utils.py
+      hash: md5
+      md5: 95a96446838195f92ba740ed37f8d6ae
+      size: 793
+    - path: src/modeling.py
+      hash: md5
+      md5: 3c247648e9d2b310eeabacf84943f89d
+      size: 6656
+    - path: src/step09_tolerance_class.py
+      hash: md5
+      md5: b5d1c4d20bbd1781b4a068703bf7f375
+      size: 6819
+    outs:
+    - path: Outputs/models/tolerance_class_summary.json
+      hash: md5
+      md5: 72203a1ccb827734d2171abafe06e03f
+      size: 1003
+  yield_analysis:
+    cmd: python src/analysis_yield.py --feat-dir Outputs/by_type --out-dir 
+      Outputs/models
+    deps:
+    - path: Outputs/by_type/PCA_features.csv
+      hash: md5
+      md5: 75de735e5bf0392f2756f5f6f46abb81
+      size: 6641380
+    - path: Outputs/by_type/PCA_split_index.csv
+      hash: md5
+      md5: 4b651ab26a99ab0d5c2395a359bf1a86
+      size: 25878
+    - path: Outputs/by_type/PCKL_features.csv
+      hash: md5
+      md5: c317876bca39feb89e8721df37a1bb2b
+      size: 185313
+    - path: Outputs/by_type/PCKL_split_index.csv
+      hash: md5
+      md5: b142c7110d521bd773c8f7894012ec2f
+      size: 914
+    - path: Outputs/by_type/PCS_features.csv
+      hash: md5
+      md5: 1b36157881a4fb875d6f99ad2371a926
+      size: 6364800
+    - path: Outputs/by_type/PCS_split_index.csv
+      hash: md5
+      md5: 96b3bedaff30a4cfc5d0201d3f954bd7
+      size: 9803
+    - path: src/analysis_yield.py
+      hash: md5
+      md5: bb8f88b7c5beb7ebb77f3df3c348503d
+      size: 5499
+    - path: src/jumo_utils.py
+      hash: md5
+      md5: 95a96446838195f92ba740ed37f8d6ae
+      size: 793
+    outs:
+    - path: Outputs/models/PCA_yield_by_config.csv
+      hash: md5
+      md5: e3f8f196c04914fe8207969a0ab9d640
+      size: 1604
+    - path: Outputs/models/PCKL_yield_by_config.csv
+      hash: md5
+      md5: 82e45702327fc120b46adcc062e68b18
+      size: 186
+    - path: Outputs/models/PCS_yield_by_config.csv
+      hash: md5
+      md5: 0c5c8ac6c2386acad56fda761693709b
+      size: 625
+    - path: Outputs/models/yield_summary.json
+      hash: md5
+      md5: c9b841a0b45d361402c7e2bc1f384d6e
+      size: 1542
+  derive_nominal:
+    cmd: python src/derive_nominal.py --table Outputs/modeling_table_flagged.csv
+      --out-dir Outputs/models
+    deps:
+    - path: Outputs/modeling_table_flagged.csv
+      hash: md5
+      md5: 99300c81f5ff50a8c5f38405216122e3
+      size: 72916486
+    - path: src/derive_nominal.py
+      hash: md5
+      md5: 046ee9349fe08eb6d6127ec6781904df
+      size: 3287
+    outs:
+    - path: Outputs/models/nominal_by_config.csv
+      hash: md5
+      md5: 992366db532f37cbe7c3eb5e0402631c
+      size: 2232
+  precompute_explanations:
+    cmd: python src/precompute_explanations.py --feat-dir Outputs/by_type 
+      --out-dir Outputs/models
+    deps:
+    - path: Outputs/by_type/PCA_features.csv
+      hash: md5
+      md5: 75de735e5bf0392f2756f5f6f46abb81
+      size: 6641380
+    - path: Outputs/by_type/PCS_features.csv
+      hash: md5
+      md5: 1b36157881a4fb875d6f99ad2371a926
+      size: 6364800
+    - path: src/precompute_explanations.py
+      hash: md5
+      md5: b3620b7c451d7c330d65e211630eeeef
+      size: 3190
+    - path: src/step05c_nctr_model.py
+      hash: md5
+      md5: edfa03a2949809c3cf19c45e2b3b3f3b
+      size: 9951
+    outs:
+    - path: Outputs/models/PCA_explanations.csv
+      hash: md5
+      md5: c26496b17cbe2acf885f6bfa6122af79
+      size: 26444
+    - path: Outputs/models/PCS_explanations.csv
+      hash: md5
+      md5: bf09a2f80876e2e2b969263917428735
+      size: 14236
+  train_and_save_models:
+    cmd: python src/train_and_save_models.py --feat-dir Outputs/by_type 
+      --out-dir api/model_artifacts
+    deps:
+    - path: Outputs/by_type/PCA_features.csv
+      hash: md5
+      md5: 75de735e5bf0392f2756f5f6f46abb81
+      size: 6641380
+    - path: Outputs/by_type/PCS_features.csv
+      hash: md5
+      md5: 1b36157881a4fb875d6f99ad2371a926
+      size: 6364800
+    - path: src/step05c_nctr_model.py
+      hash: md5
+      md5: edfa03a2949809c3cf19c45e2b3b3f3b
+      size: 9951
+    - path: src/train_and_save_models.py
+      hash: md5
+      md5: 9eac65be6cdb67487adf5ccdf93aa5ec
+      size: 1674
+    outs:
+    - path: api/model_artifacts/PCA_optionA.joblib
+      hash: md5
+      md5: 577084e92c06e3bccf7201680f9040eb
+      size: 8660
+    - path: api/model_artifacts/PCS_optionA.joblib
+      hash: md5
+      md5: 543708553882e50486956f7a77377cb5
+      size: 8148
+  best_nc_recommender:
+    cmd: python src/best_nc_recommender.py --data-dir Datasets --out-dir 
+      Outputs/models
+    deps:
+    - path: Datasets/Fertigungsauftrag.xls
+      hash: md5
+      md5: b3747109c225bbc74dc6740b6e2ffaf9
+      size: 3041280
+    - path: Datasets/Laser.xlsx
+      hash: md5
+      md5: a68f178a47d7a18439eebd67f20b1b6d
+      size: 11903321
+    - path: Datasets/Selektion.xls
+      hash: md5
+      md5: 0f6a14bc5f245c2add3bfc9dfe8b856c
+      size: 1678336
+    - path: Datasets/Substrate.xls
+      hash: md5
+      md5: cfe3c183e9ab4fce79119f2517a1a66a
+      size: 18423808
+    - path: Datasets/Teilenummer.xls
+      hash: md5
+      md5: 3c4c8d1d4c98ae43c764bdd340a981f8
+      size: 545792
+    - path: src/best_nc_recommender.py
+      hash: md5
+      md5: fd7a0317e4099932e93049dcd5370ddd
+      size: 7665
+    outs:
+    - path: Outputs/models/best_nc_by_config.csv
+      hash: md5
+      md5: ca63a5ea76f473751541ad72e91ed067
+      size: 2603
+    - path: Outputs/models/best_nc_by_config_PCS.csv
+      hash: md5
+      md5: ed36958110972baba453cf2749c295c2
+      size: 497
+  nc_optimizer:
+    cmd: python src/nc_optimizer.py --data-dir Datasets --out-dir Outputs/models
+      --min-yield 0.90
+    deps:
+    - path: Datasets/Fertigungsauftrag.xls
+      hash: md5
+      md5: b3747109c225bbc74dc6740b6e2ffaf9
+      size: 3041280
+    - path: Datasets/Laser.xlsx
+      hash: md5
+      md5: a68f178a47d7a18439eebd67f20b1b6d
+      size: 11903321
+    - path: Datasets/Selektion.xls
+      hash: md5
+      md5: 0f6a14bc5f245c2add3bfc9dfe8b856c
+      size: 1678336
+    - path: Datasets/Substrate.xls
+      hash: md5
+      md5: cfe3c183e9ab4fce79119f2517a1a66a
+      size: 18423808
+    - path: Datasets/Teilenummer.xls
+      hash: md5
+      md5: 3c4c8d1d4c98ae43c764bdd340a981f8
+      size: 545792
+    - path: src/nc_optimizer.py
+      hash: md5
+      md5: d17e6a530c3fd1a7f6783e4c3209e064
+      size: 8618
+    outs:
+    - path: Outputs/models/nc_fixed_PCF.csv
+      hash: md5
+      md5: c861186f4a73a4a9baa0496bd60e0db2
+      size: 381
+    - path: Outputs/models/nc_optimized_PCA.csv
+      hash: md5
+      md5: d97af8e9a47fe4a28bc38567f676f756
+      size: 3054
+    - path: Outputs/models/nc_optimized_PCKL.csv
+      hash: md5
+      md5: e02889fedb2528ffb954cd9dd22e6dbf
+      size: 212
+    - path: Outputs/models/nc_optimized_PCS.csv
+      hash: md5
+      md5: b2b67aab8a4a5af9865a5163a5f59451
+      size: 592
+  r0_01_build_base:
+    cmd: python src/r0/01_build_base.py --data-dir Datasets --out-dir Outputs/r0
+    deps:
+    - path: Datasets/Fertigungsauftrag.xls
+      hash: md5
+      md5: b3747109c225bbc74dc6740b6e2ffaf9
+      size: 3041280
+    - path: Datasets/Laser.xlsx
+      hash: md5
+      md5: a68f178a47d7a18439eebd67f20b1b6d
+      size: 11903321
+    - path: Datasets/Selektion.xls
+      hash: md5
+      md5: 0f6a14bc5f245c2add3bfc9dfe8b856c
+      size: 1678336
+    - path: Datasets/Siebdruck.xls
+      hash: md5
+      md5: fb6f0316f0f42c4dd7d2733b4274a5bb
+      size: 1122816
+    - path: Datasets/Sputtern.xls
+      hash: md5
+      md5: 3f80d89efdbce12ae113304461c60190
+      size: 17055232
+    - path: Datasets/Substrate.xls
+      hash: md5
+      md5: cfe3c183e9ab4fce79119f2517a1a66a
+      size: 18423808
+    - path: Datasets/Teilenummer.xls
+      hash: md5
+      md5: 3c4c8d1d4c98ae43c764bdd340a981f8
+      size: 545792
+    - path: src/r0/01_build_base.py
+      hash: md5
+      md5: 21b98a4d3f3c09b6333a8d3c2e338feb
+      size: 4443
+    - path: src/r0/r0_common.py
+      hash: md5
+      md5: 9ec3b65bbba8b93ad257e21c1b0c9485
+      size: 2087
+    outs:
+    - path: Outputs/r0/base_orders.csv
+      hash: md5
+      md5: 7a1c8f90146789c835e3ce9524b2c497
+      size: 261918
+  r0_02_split_sensors:
+    cmd: python src/r0/02_split_sensors.py --in-dir Outputs/r0 --out-dir 
+      Outputs/r0
+    deps:
+    - path: Outputs/r0/base_orders.csv
+      hash: md5
+      md5: 7a1c8f90146789c835e3ce9524b2c497
+      size: 261918
+    - path: src/r0/02_split_sensors.py
+      hash: md5
+      md5: 65e10319e2c564af0d825fd8b1f4cebe
+      size: 1987
+    - path: src/r0/r0_common.py
+      hash: md5
+      md5: 9ec3b65bbba8b93ad257e21c1b0c9485
+      size: 2087
+    outs:
+    - path: Outputs/r0/coverage_report.csv
+      hash: md5
+      md5: 5587ac553d6f0a207da71703967efba3
+      size: 156
+    - path: Outputs/r0/split_PCA.csv
+      hash: md5
+      md5: cdda195306565f3afc5d88e0226c00f2
+      size: 188047
+    - path: Outputs/r0/split_PCF.csv
+      hash: md5
+      md5: a85d97b0dfd59c46390bd88b068649bd
+      size: 1041
+    - path: Outputs/r0/split_PCKL.csv
+      hash: md5
+      md5: 2f7f96faa102674c147415a5c7c82361
+      size: 6016
+    - path: Outputs/r0/split_PCS.csv
+      hash: md5
+      md5: ca24ac7f0c84d47a32c5e0547525c4c3
+      size: 57030
+  r0_03_shift_features:
+    cmd: python src/r0/03_shift_features.py --in-dir Outputs/r0 --out-dir 
+      Outputs/r0
+    deps:
+    - path: Outputs/r0/split_PCA.csv
+      hash: md5
+      md5: cdda195306565f3afc5d88e0226c00f2
+      size: 188047
+    - path: Outputs/r0/split_PCF.csv
+      hash: md5
+      md5: a85d97b0dfd59c46390bd88b068649bd
+      size: 1041
+    - path: Outputs/r0/split_PCKL.csv
+      hash: md5
+      md5: 2f7f96faa102674c147415a5c7c82361
+      size: 6016
+    - path: Outputs/r0/split_PCS.csv
+      hash: md5
+      md5: ca24ac7f0c84d47a32c5e0547525c4c3
+      size: 57030
+    - path: src/r0/03_shift_features.py
+      hash: md5
+      md5: 2060fa30176231e5105739316f9de46e
+      size: 4296
+    - path: src/r0/r0_common.py
+      hash: md5
+      md5: 9ec3b65bbba8b93ad257e21c1b0c9485
+      size: 2087
+    outs:
+    - path: Outputs/r0/shift_PCA.csv
+      hash: md5
+      md5: 56dfdcf8a03635318fd166af2a535fe7
+      size: 356115
+    - path: Outputs/r0/shift_PCF.csv
+      hash: md5
+      md5: 5cdc33ab01fdff6851fb469c3a5f9851
+      size: 1678
+    - path: Outputs/r0/shift_PCKL.csv
+      hash: md5
+      md5: d6a520a83c0e6c2002f8474f1f033635
+      size: 11356
+    - path: Outputs/r0/shift_PCS.csv
+      hash: md5
+      md5: 8ceeda03252da870ea2fa39e3fd9283b
+      size: 109483
+  r0_04_shift_model:
+    cmd: python src/r0/04_shift_model.py --in-dir Outputs/r0 --out-dir 
+      Outputs/r0 --min-orders 15
+    deps:
+    - path: Outputs/r0/shift_PCA.csv
+      hash: md5
+      md5: 56dfdcf8a03635318fd166af2a535fe7
+      size: 356115
+    - path: Outputs/r0/shift_PCKL.csv
+      hash: md5
+      md5: d6a520a83c0e6c2002f8474f1f033635
+      size: 11356
+    - path: Outputs/r0/shift_PCS.csv
+      hash: md5
+      md5: 8ceeda03252da870ea2fa39e3fd9283b
+      size: 109483
+    - path: src/r0/04_shift_model.py
+      hash: md5
+      md5: d12a057a979d60fb2d11c88e1cd4db21
+      size: 14520
+    outs:
+    - path: Outputs/r0/shift_model_metrics.csv
+      hash: md5
+      md5: 6cd737de334f924b8d701eccdabfe50e
+      size: 5661
+    - path: Outputs/r0/shift_structure_tests.csv
+      hash: md5
+      md5: fecfac64f1a5c1fe5668170203497932
+      size: 576
+  r0_05_nc_star:
+    cmd: python src/r0/05_nc_star.py --in-dir Outputs/r0 --out-dir Outputs/r0 
+      --min-orders 15
+    deps:
+    - path: Outputs/r0/shift_PCA.csv
+      hash: md5
+      md5: 56dfdcf8a03635318fd166af2a535fe7
+      size: 356115
+    - path: Outputs/r0/shift_PCF.csv
+      hash: md5
+      md5: 5cdc33ab01fdff6851fb469c3a5f9851
+      size: 1678
+    - path: Outputs/r0/shift_PCKL.csv
+      hash: md5
+      md5: d6a520a83c0e6c2002f8474f1f033635
+      size: 11356
+    - path: Outputs/r0/shift_PCS.csv
+      hash: md5
+      md5: 8ceeda03252da870ea2fa39e3fd9283b
+      size: 109483
+    - path: Outputs/r0/shift_model_metrics.csv
+      hash: md5
+      md5: 6cd737de334f924b8d701eccdabfe50e
+      size: 5661
+    - path: src/r0/05_nc_star.py
+      hash: md5
+      md5: 93f495a1d51642db36b615994a4736a2
+      size: 5574
+    - path: src/r0/r0_common.py
+      hash: md5
+      md5: 9ec3b65bbba8b93ad257e21c1b0c9485
+      size: 2087
+    outs:
+    - path: Outputs/r0/nc_star_recommendations.csv
+      hash: md5
+      md5: e8b8547256fed00440a5ea2444e507cd
+      size: 154107
+    - path: Outputs/r0/nc_star_summary.csv
+      hash: md5
+      md5: a7e30d832a79113006dee88776a7384f
+      size: 2008
+  r0_07_yield_lookup:
+    cmd: python src/r0/07_yield_lookup.py --in-dir Outputs/r0 --out-dir 
+      Outputs/r0 --min-orders 15
+    deps:
+    - path: Outputs/r0/shift_PCA.csv
+      hash: md5
+      md5: 56dfdcf8a03635318fd166af2a535fe7
+      size: 356115
+    - path: Outputs/r0/shift_PCF.csv
+      hash: md5
+      md5: 5cdc33ab01fdff6851fb469c3a5f9851
+      size: 1678
+    - path: Outputs/r0/shift_PCKL.csv
+      hash: md5
+      md5: d6a520a83c0e6c2002f8474f1f033635
+      size: 11356
+    - path: Outputs/r0/shift_PCS.csv
+      hash: md5
+      md5: 8ceeda03252da870ea2fa39e3fd9283b
+      size: 109483
+    - path: src/r0/07_yield_lookup.py
+      hash: md5
+      md5: 70e8d248a5114420b7508f37039f73ca
+      size: 5637
+    outs:
+    - path: Outputs/r0/nc_yield_lookup.csv
+      hash: md5
+      md5: dc0bb7c7f057b71efcfa250a4a113f69
+      size: 7644
+  r0_00_build_full_data:
+    cmd: python src/r0/00_build_full_data.py --data-dir Datasets --out 
+      full_data.csv
+    deps:
+    - path: Datasets/Fertigungsauftrag.xls
+      hash: md5
+      md5: b3747109c225bbc74dc6740b6e2ffaf9
+      size: 3041280
+    - path: Datasets/Laser.xlsx
+      hash: md5
+      md5: a68f178a47d7a18439eebd67f20b1b6d
+      size: 11903321
+    - path: Datasets/Selektion.xls
+      hash: md5
+      md5: 0f6a14bc5f245c2add3bfc9dfe8b856c
+      size: 1678336
+    - path: Datasets/Siebdruck.xls
+      hash: md5
+      md5: fb6f0316f0f42c4dd7d2733b4274a5bb
+      size: 1122816
+    - path: Datasets/Sputtern.xls
+      hash: md5
+      md5: 3f80d89efdbce12ae113304461c60190
+      size: 17055232
+    - path: Datasets/Substrate.xls
+      hash: md5
+      md5: cfe3c183e9ab4fce79119f2517a1a66a
+      size: 18423808
+    - path: Datasets/Teilenummer.xls
+      hash: md5
+      md5: 3c4c8d1d4c98ae43c764bdd340a981f8
+      size: 545792
+    - path: src/r0/00_build_full_data.py
+      hash: md5
+      md5: 239a58ee329564fe91f4bd268151512e
+      size: 2253
+    outs:
+    - path: full_data.csv
+      hash: md5
+      md5: 106a3ee6014a9f7181dca6f09d9eaeb1
+      size: 68335538
+  r0_01_split_by_sensor:
+    cmd: python src/r0/01_split_by_sensor.py --full full_data.csv --out-dir 
+      Outputs/r0
+    deps:
+    - path: full_data.csv
+      hash: md5
+      md5: 106a3ee6014a9f7181dca6f09d9eaeb1
+      size: 68335538
+    - path: src/r0/01_split_by_sensor.py
+      hash: md5
+      md5: 3ed25229dbfcf26b99baea1421e3fec4
+      size: 1001
+    - path: src/r0/r0_common.py
+      hash: md5
+      md5: 63a79f6b656b990fb0ff2c35b0a354e6
+      size: 483
+    outs:
+    - path: Outputs/r0/sensor_PCA.csv
+      hash: md5
+      md5: 66642ca7c8186b409b5608c2419614a2
+      size: 34210242
+    - path: Outputs/r0/sensor_PCF.csv
+      hash: md5
+      md5: ee9cf3534e6c998ae6bbdf3bb185afd5
+      size: 77867
+    - path: Outputs/r0/sensor_PCKL.csv
+      hash: md5
+      md5: a635777d1e6d74cd8b00f28c40eeab34
+      size: 990345
+    - path: Outputs/r0/sensor_PCS.csv
+      hash: md5
+      md5: a6848f08dc104a77078164aa120efafc
+      size: 33220101
+  r0_02_shift_features:
+    cmd: python src/r0/02_shift_features.py --in-dir Outputs/r0 --out-dir 
+      Outputs/r0
+    deps:
+    - path: Outputs/r0/sensor_PCA.csv
+      hash: md5
+      md5: 66642ca7c8186b409b5608c2419614a2
+      size: 34210242
+    - path: Outputs/r0/sensor_PCF.csv
+      hash: md5
+      md5: ee9cf3534e6c998ae6bbdf3bb185afd5
+      size: 77867
+    - path: Outputs/r0/sensor_PCKL.csv
+      hash: md5
+      md5: a635777d1e6d74cd8b00f28c40eeab34
+      size: 990345
+    - path: Outputs/r0/sensor_PCS.csv
+      hash: md5
+      md5: a6848f08dc104a77078164aa120efafc
+      size: 33220101
+    - path: src/r0/02_shift_features.py
+      hash: md5
+      md5: b3a8585349cd715c752a8688a47c3c3c
+      size: 5151
+    - path: src/r0/r0_common.py
+      hash: md5
+      md5: 63a79f6b656b990fb0ff2c35b0a354e6
+      size: 483
+    outs:
+    - path: Outputs/r0/coverage_report.csv
+      hash: md5
+      md5: e96c9e77fe41252f61656e43f9542721
+      size: 106
+    - path: Outputs/r0/shift_PCA.csv
+      hash: md5
+      md5: 60055dd06b8760465a196139660b690f
+      size: 286692
+    - path: Outputs/r0/shift_PCF.csv
+      hash: md5
+      md5: 46e9fa937ac0b1c6596f7ad61b2bca56
+      size: 1185
+    - path: Outputs/r0/shift_PCKL.csv
+      hash: md5
+      md5: ea234749bb2fb0074689bbab47fd1070
+      size: 8967
+    - path: Outputs/r0/shift_PCS.csv
+      hash: md5
+      md5: 4d618384e61e48986d8c9f436ddce59c
+      size: 87311
+  r0_06_yield_lookup:
+    cmd: python src/r0/06_yield_lookup.py --in-dir Outputs/r0 --out-dir 
+      Outputs/r0 --min-orders 15
+    deps:
+    - path: Outputs/r0/shift_PCA.csv
+      hash: md5
+      md5: 60055dd06b8760465a196139660b690f
+      size: 286692
+    - path: Outputs/r0/shift_PCF.csv
+      hash: md5
+      md5: 46e9fa937ac0b1c6596f7ad61b2bca56
+      size: 1185
+    - path: Outputs/r0/shift_PCKL.csv
+      hash: md5
+      md5: ea234749bb2fb0074689bbab47fd1070
+      size: 8967
+    - path: Outputs/r0/shift_PCS.csv
+      hash: md5
+      md5: 4d618384e61e48986d8c9f436ddce59c
+      size: 87311
+    - path: src/r0/06_yield_lookup.py
+      hash: md5
+      md5: c4bd39134577c4e7e87bee8001950e46
+      size: 4191
+    outs:
+    - path: Outputs/r0/nc_yield_lookup.csv
+      hash: md5
+      md5: dc0bb7c7f057b71efcfa250a4a113f69
+      size: 7644
+  r0_03_shift_model:
+    cmd: python src/r0/03_shift_model.py --in-dir Outputs/r0 --out-dir 
+      Outputs/r0 --min-orders 15 --no-mlflow
+    deps:
+    - path: Outputs/r0/shift_PCA.csv
+      hash: md5
+      md5: 60055dd06b8760465a196139660b690f
+      size: 286692
+    - path: Outputs/r0/shift_PCKL.csv
+      hash: md5
+      md5: ea234749bb2fb0074689bbab47fd1070
+      size: 8967
+    - path: Outputs/r0/shift_PCS.csv
+      hash: md5
+      md5: 4d618384e61e48986d8c9f436ddce59c
+      size: 87311
+    - path: src/r0/03_shift_model.py
+      hash: md5
+      md5: b44f0035bd64f8c89d76d123e429dc44
+      size: 12897
+    outs:
+    - path: Outputs/r0/shift_model_metrics.csv
+      hash: md5
+      md5: 6cd737de334f924b8d701eccdabfe50e
+      size: 5661
+    - path: Outputs/r0/shift_structure_tests.csv
+      hash: md5
+      md5: 561fa312751dd43747eff82f389496cb
+      size: 325
+  r0_04_nc_star:
+    cmd: python src/r0/04_nc_star.py --in-dir Outputs/r0 --out-dir Outputs/r0 
+      --min-orders 15
+    deps:
+    - path: Outputs/r0/shift_PCA.csv
+      hash: md5
+      md5: 60055dd06b8760465a196139660b690f
+      size: 286692
+    - path: Outputs/r0/shift_PCF.csv
+      hash: md5
+      md5: 46e9fa937ac0b1c6596f7ad61b2bca56
+      size: 1185
+    - path: Outputs/r0/shift_PCKL.csv
+      hash: md5
+      md5: ea234749bb2fb0074689bbab47fd1070
+      size: 8967
+    - path: Outputs/r0/shift_PCS.csv
+      hash: md5
+      md5: 4d618384e61e48986d8c9f436ddce59c
+      size: 87311
+    - path: Outputs/r0/shift_model_metrics.csv
+      hash: md5
+      md5: 6cd737de334f924b8d701eccdabfe50e
+      size: 5661
+    - path: src/r0/04_nc_star.py
+      hash: md5
+      md5: 4b4e7f7da0d0631e50d974db9b12c776
+      size: 5095
+    - path: src/r0/r0_common.py
+      hash: md5
+      md5: 63a79f6b656b990fb0ff2c35b0a354e6
+      size: 483
+    outs:
+    - path: Outputs/r0/nc_star_recommendations.csv
+      hash: md5
+      md5: 66a73216565127ff241fa03cd5ce6f54
+      size: 154088
+    - path: Outputs/r0/nc_star_summary.csv
+      hash: md5
+      md5: a7e30d832a79113006dee88776a7384f
+      size: 2008

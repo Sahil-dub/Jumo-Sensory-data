@@ -1,0 +1,57 @@
+family,variable,in_model,fill_pct,n_non_null
+PCA,shift (TARGET),False,100.0,594
+PCA,achieved dev (check),False,100.0,594
+PCA,trimmed dev,False,100.0,594
+PCA,NC (settable),True,100.0,594
+PCA,prev batch shift,True,93.4,555
+PCA,prev NC,True,93.4,555
+PCA,prev achieved dev,True,93.4,555
+PCA,roll-3 shift,True,93.4,555
+PCA,days since prev,True,93.4,555
+PCA,PT headroom,True,100.0,594
+PCA,sheet resistance,True,100.0,594
+PCA,machine FHR,True,100.0,594
+PCA,DS1 viscosity,True,21.9,130
+PCA,DS1 temp,True,21.9,130
+PCA,DS1 humidity,True,21.9,130
+PCA,PT resistance,False,100.0,594
+PCA,PT spread,False,100.0,594
+PCA,film thickness,False,100.0,594
+PCA,substrates,False,100.0,594
+PCA,selection spread,False,100.0,594
+PCS,shift (TARGET),False,100.0,207
+PCS,achieved dev (check),False,100.0,207
+PCS,trimmed dev,False,100.0,207
+PCS,NC (settable),True,100.0,207
+PCS,prev batch shift,True,94.7,196
+PCS,prev NC,True,94.7,196
+PCS,prev achieved dev,True,94.7,196
+PCS,roll-3 shift,True,94.7,196
+PCS,days since prev,True,94.7,196
+PCS,PT headroom,True,100.0,207
+PCS,sheet resistance,True,100.0,207
+PCS,machine FHR,True,100.0,207
+PCS,PT resistance,False,100.0,207
+PCS,PT spread,False,100.0,207
+PCS,film thickness,False,100.0,207
+PCS,substrates,False,100.0,207
+PCS,selection spread,False,100.0,207
+PCKL,shift (TARGET),False,100.0,18
+PCKL,achieved dev (check),False,100.0,18
+PCKL,trimmed dev,False,100.0,18
+PCKL,NC (settable),True,100.0,18
+PCKL,prev batch shift,True,88.9,16
+PCKL,prev NC,True,88.9,16
+PCKL,prev achieved dev,True,88.9,16
+PCKL,roll-3 shift,True,88.9,16
+PCKL,days since prev,True,88.9,16
+PCKL,PT headroom,True,100.0,18
+PCKL,sheet resistance,True,100.0,18
+PCKL,DS1 viscosity,True,27.8,5
+PCKL,DS1 temp,True,27.8,5
+PCKL,DS1 humidity,True,27.8,5
+PCKL,PT resistance,False,100.0,18
+PCKL,PT spread,False,100.0,18
+PCKL,film thickness,False,100.0,18
+PCKL,substrates,False,100.0,18
+PCKL,selection spread,False,100.0,18

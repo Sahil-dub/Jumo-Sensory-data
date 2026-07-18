@@ -1,0 +1,11 @@
+# Runs the NC recommender API. Extend with the Streamlit demo if desired.
+services:
+  nc-api:
+    build: .
+    image: jumo-nc-recommender:1.0
+    container_name: jumo-nc-api
+    ports:
+      - "8000:8000"
+    environment:
+      - MODEL_DIR=/app/model_artifacts
+    restart: unless-stopped

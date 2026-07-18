@@ -1,0 +1,410 @@
+stages:
+
+#  build_canonical:
+#    cmd: python build_canonical.py --source csv --src-csv full_data.csv --out-dir Outputs
+#    deps:
+#      - build_canonical.py
+#      - full_data.csv
+#    outs:
+#      - Outputs/modeling_table.csv
+#      - Outputs/column_roles.csv
+#      - Outputs/data_contract.md
+
+#  add_flags:
+#    cmd: python src/step02_add_flags.py --in Outputs/modeling_table.csv --out Outputs/modeling_table_flagged.csv
+#    deps:
+#      - src/step02_add_flags.py
+#      - src/flags.py
+#      - src/jumo_utils.py
+#      - Outputs/modeling_table.csv
+#    outs:
+#      - Outputs/modeling_table_flagged.csv
+
+#  split_by_type:
+#    cmd: python src/step03_split_by_type.py --in Outputs/modeling_table_flagged.csv --out-dir Outputs/by_type
+#    deps:
+#      - src/step03_split_by_type.py
+#      - src/split_by_type.py
+#      - src/jumo_utils.py
+#      - Outputs/modeling_table_flagged.csv
+#    outs:
+#      - Outputs/by_type/PCA_raw.csv
+#      - Outputs/by_type/PCS_raw.csv
+#      - Outputs/by_type/PCKL_raw.csv
+#      - Outputs/by_type/PCF_raw.csv
+
+#  features_PCA:
+#    cmd: python src/step04_features.py --in Outputs/by_type/PCA_raw.csv --roles Outputs/column_roles.csv --out-dir Outputs/by_type --group PCA
+#    deps:
+#      - src/step04_features.py
+#      - src/feature_engineering.py
+#      - src/jumo_utils.py
+#      - Outputs/by_type/PCA_raw.csv
+#      - Outputs/column_roles.csv
+#    outs:
+#      - Outputs/by_type/PCA_features.csv
+#      - Outputs/by_type/PCA_split_index.csv
+#      - Outputs/by_type/PCA_feature_audit.json
+
+#  features_PCS:
+#    cmd: python src/step04_features.py --in Outputs/by_type/PCS_raw.csv --roles Outputs/column_roles.csv --out-dir Outputs/by_type --group PCS
+#    deps:
+#      - src/step04_features.py
+#      - src/feature_engineering.py
+#      - src/jumo_utils.py
+#      - Outputs/by_type/PCS_raw.csv
+#      - Outputs/column_roles.csv
+#    outs:
+#      - Outputs/by_type/PCS_features.csv
+#      - Outputs/by_type/PCS_split_index.csv
+#      - Outputs/by_type/PCS_feature_audit.json
+
+#  features_PCKL:
+#    cmd: python src/step04_features.py --in Outputs/by_type/PCKL_raw.csv --roles Outputs/column_roles.csv --out-dir Outputs/by_type --group PCKL
+#    deps:
+#      - src/step04_features.py
+#      - src/feature_engineering.py
+#      - src/jumo_utils.py
+#      - Outputs/by_type/PCKL_raw.csv
+#      - Outputs/column_roles.csv
+#    outs:
+#      - Outputs/by_type/PCKL_features.csv
+#      - Outputs/by_type/PCKL_split_index.csv
+#      - Outputs/by_type/PCKL_feature_audit.json
+
+#  per_type_model:
+#    cmd: python src/step05_per_type_model.py --feat-dir Outputs/by_type --out-dir Outputs/models
+#    deps:
+#      - src/step05_per_type_model.py
+#      - src/modeling.py
+#      - src/jumo_utils.py
+#      - src/mlops_utils.py
+#      - Outputs/by_type/PCA_features.csv
+#      - Outputs/by_type/PCA_split_index.csv
+#      - Outputs/by_type/PCS_features.csv
+#      - Outputs/by_type/PCS_split_index.csv
+#      - Outputs/by_type/PCKL_features.csv
+#      - Outputs/by_type/PCKL_split_index.csv
+#    outs:
+#      - Outputs/models/PCA_Ridge_config_metrics.csv
+#      - Outputs/models/PCA_RandomForest_config_metrics.csv
+#      - Outputs/models/PCS_Ridge_config_metrics.csv
+#      - Outputs/models/PCS_RandomForest_config_metrics.csv
+#      - Outputs/models/PCKL_Ridge_config_metrics.csv
+#      - Outputs/models/PCKL_RandomForest_config_metrics.csv
+#      - Outputs/models/per_type_summary.json
+
+#  per_config_model:
+#    cmd: python src/step05b_per_config_model.py --feat-dir Outputs/by_type --out-dir Outputs/models
+#    deps:
+#      - src/step05b_per_config_model.py
+#      - src/modeling.py
+#      - src/jumo_utils.py
+#      - src/mlops_utils.py
+#      - Outputs/by_type/PCA_features.csv
+#      - Outputs/by_type/PCA_split_index.csv
+#      - Outputs/by_type/PCS_features.csv
+#      - Outputs/by_type/PCS_split_index.csv
+#      - Outputs/by_type/PCKL_features.csv
+#      - Outputs/by_type/PCKL_split_index.csv
+#      - Outputs/models/PCA_Ridge_config_metrics.csv
+#      - Outputs/models/PCA_RandomForest_config_metrics.csv
+#      - Outputs/models/PCS_Ridge_config_metrics.csv
+#      - Outputs/models/PCS_RandomForest_config_metrics.csv
+#      - Outputs/models/PCKL_Ridge_config_metrics.csv
+#      - Outputs/models/PCKL_RandomForest_config_metrics.csv
+#    outs:
+#      - Outputs/models/standalone_vs_pooled.csv
+
+#  nctr_recommend:
+#    cmd: python src/step07_nctr_recommend.py --feat-dir Outputs/by_type --out-dir Outputs/models --model Ridge
+#    deps:
+#      - src/step07_nctr_recommend.py
+#      - src/modeling.py
+#      - src/jumo_utils.py
+#      - src/mlops_utils.py
+#      - Outputs/by_type/PCA_features.csv
+#      - Outputs/by_type/PCA_split_index.csv
+#      - Outputs/by_type/PCS_features.csv
+#      - Outputs/by_type/PCS_split_index.csv
+#      - Outputs/by_type/PCKL_features.csv
+#      - Outputs/by_type/PCKL_split_index.csv
+#    outs:
+#      - Outputs/models/PCA_nctr_recommendations.csv
+#      - Outputs/models/PCA_nctr_recommendations_by_order.csv
+#      - Outputs/models/PCS_nctr_recommendations.csv
+#      - Outputs/models/PCS_nctr_recommendations_by_order.csv
+#      - Outputs/models/PCKL_nctr_recommendations.csv
+#      - Outputs/models/PCKL_nctr_recommendations_by_order.csv
+#      - Outputs/models/nctr_recommendation_summary.json
+
+#  explainability:
+#    cmd: python src/step06_explainability.py --feat-dir Outputs/by_type --out-dir Outputs/models
+#    deps:
+#      - src/step06_explainability.py
+#      - src/modeling.py
+#      - src/jumo_utils.py
+#      - src/mlops_utils.py
+#      - Outputs/by_type/PCA_features.csv
+#      - Outputs/by_type/PCA_split_index.csv
+#      - Outputs/by_type/PCS_features.csv
+#      - Outputs/by_type/PCS_split_index.csv
+#      - Outputs/by_type/PCKL_features.csv
+#      - Outputs/by_type/PCKL_split_index.csv
+#    outs:
+#      - Outputs/models/PCA_Ridge_shap_importance.csv
+#      - Outputs/models/PCA_RandomForest_shap_importance.csv
+#      - Outputs/models/PCS_Ridge_shap_importance.csv
+#      - Outputs/models/PCS_RandomForest_shap_importance.csv
+#      - Outputs/models/PCKL_Ridge_shap_importance.csv
+#      - Outputs/models/PCKL_RandomForest_shap_importance.csv
+#      - Outputs/models/PCA_Ridge_coef_importance.csv
+#      - Outputs/models/PCS_Ridge_coef_importance.csv
+#      - Outputs/models/PCKL_Ridge_coef_importance.csv
+#      - Outputs/models/explainability_summary.json
+
+#  optionA_nctr_model:
+#    cmd: python src/step05c_nctr_model.py --feat-dir Outputs/by_type --out-dir Outputs/models
+#    deps:
+#      - src/step05c_nctr_model.py
+#      - src/modeling.py
+#      - src/jumo_utils.py
+#      - Outputs/by_type/PCA_features.csv
+#      - Outputs/by_type/PCA_split_index.csv
+#      - Outputs/by_type/PCS_features.csv
+#      - Outputs/by_type/PCS_split_index.csv
+#      - Outputs/by_type/PCKL_features.csv
+#      - Outputs/by_type/PCKL_split_index.csv
+#    outs:
+#      - Outputs/models/PCA_optionA_metrics.csv
+#      - Outputs/models/PCS_optionA_metrics.csv
+#      - Outputs/models/PCKL_optionA_metrics.csv
+#      - Outputs/models/PCA_optionA_per_config.csv
+#      - Outputs/models/PCS_optionA_per_config.csv
+#      - Outputs/models/PCKL_optionA_per_config.csv
+#      - Outputs/models/PCA_optionA_predictions.csv
+#      - Outputs/models/PCS_optionA_predictions.csv
+#      - Outputs/models/PCKL_optionA_predictions.csv
+#      - Outputs/models/optionA_nctr_summary.json
+
+#  optionA_explainability:
+#    cmd: python src/step06c_optionA_explainability.py --feat-dir Outputs/by_type --out-dir Outputs/models
+#    deps:
+#      - src/step06c_optionA_explainability.py
+#      - src/step05c_nctr_model.py
+#      - src/modeling.py
+#      - Outputs/by_type/PCA_features.csv
+#      - Outputs/by_type/PCS_features.csv
+#      - Outputs/by_type/PCKL_features.csv
+#    outs:
+#      - Outputs/models/PCA_optionA_shap_importance.csv
+#      - Outputs/models/PCS_optionA_shap_importance.csv
+#      - Outputs/models/PCKL_optionA_shap_importance.csv
+#      - Outputs/models/PCA_optionA_coef_importance.csv
+#      - Outputs/models/PCS_optionA_coef_importance.csv
+#      - Outputs/models/PCKL_optionA_coef_importance.csv
+#      - Outputs/models/optionA_explainability_summary.json
+
+#  optionA_uncertainty:
+#    cmd: python src/step07c_optionA_uncertainty.py --feat-dir Outputs/by_type --out-dir Outputs/models
+#    deps:
+#      - src/step07c_optionA_uncertainty.py
+#      - src/step05c_nctr_model.py
+#      - src/modeling.py
+#      - Outputs/by_type/PCA_features.csv
+#      - Outputs/by_type/PCS_features.csv
+#      - Outputs/by_type/PCKL_features.csv
+#    outs:
+#      - Outputs/models/PCA_optionA_uncertainty.csv
+#      - Outputs/models/PCS_optionA_uncertainty.csv
+#      - Outputs/models/PCA_optionA_recommendations_banded.csv
+#      - Outputs/models/PCS_optionA_recommendations_banded.csv
+#      - Outputs/models/optionA_uncertainty_summary.json
+
+#  shift_model:
+#    cmd: python src/step04b_shift_model.py --feat-dir Outputs/by_type --table Outputs/modeling_table_flagged.csv --out-dir Outputs/models
+#    deps:
+#      - src/step04b_shift_model.py
+#      - src/modeling.py
+#      - src/jumo_utils.py
+#      - Outputs/modeling_table_flagged.csv
+#      - Outputs/by_type/PCA_features.csv
+#      - Outputs/by_type/PCA_split_index.csv
+#      - Outputs/by_type/PCS_features.csv
+#      - Outputs/by_type/PCS_split_index.csv
+#      - Outputs/by_type/PCKL_features.csv
+#      - Outputs/by_type/PCKL_split_index.csv
+#    outs:
+#      - Outputs/models/PCA_shift_metrics.csv
+#      - Outputs/models/PCS_shift_metrics.csv
+#      - Outputs/models/PCKL_shift_metrics.csv
+#      - Outputs/models/PCA_shift_predictions.csv
+#      - Outputs/models/PCS_shift_predictions.csv
+#      - Outputs/models/PCKL_shift_predictions.csv
+#      - Outputs/models/shift_model_summary.json
+
+#  pckl_fixed_value:
+#    cmd: python src/step05d_pckl_fixed_value.py --feat-dir Outputs/by_type --out-dir Outputs/models
+#    deps:
+#      - src/step05d_pckl_fixed_value.py
+#      - src/jumo_utils.py
+#      - Outputs/by_type/PCKL_features.csv
+#      - Outputs/by_type/PCKL_split_index.csv
+#    outs:
+#      - Outputs/models/PCKL_fixed_nctr.csv
+#      - Outputs/models/PCKL_ml_trigger_status.csv
+#      - Outputs/models/PCKL_fixed_value_summary.json
+
+#  nctr_to_sel:
+#    cmd: python src/analysis_nctr_to_sel.py --feat-dir Outputs/by_type --out-dir Outputs/models
+#    deps:
+#      - src/analysis_nctr_to_sel.py
+#      - src/jumo_utils.py
+#      - Outputs/by_type/PCA_features.csv
+#      - Outputs/by_type/PCA_split_index.csv
+#      - Outputs/by_type/PCS_features.csv
+#      - Outputs/by_type/PCS_split_index.csv
+#      - Outputs/by_type/PCKL_features.csv
+#      - Outputs/by_type/PCKL_split_index.csv
+#    outs:
+#      - Outputs/models/nctr_to_sel_summary.json
+
+#  tolerance_class:
+#    cmd: python src/step09_tolerance_class.py --feat-dir Outputs/by_type --out-dir Outputs/models
+#    deps:
+#      - src/step09_tolerance_class.py
+#      - src/modeling.py
+#      - src/jumo_utils.py
+#      - Outputs/by_type/PCA_features.csv
+#      - Outputs/by_type/PCA_split_index.csv
+#      - Outputs/by_type/PCS_features.csv
+#      - Outputs/by_type/PCS_split_index.csv
+#      - Outputs/by_type/PCKL_features.csv
+#      - Outputs/by_type/PCKL_split_index.csv
+#    outs:
+#      - Outputs/models/tolerance_class_summary.json
+
+#  derive_nominal:
+#    cmd: python src/derive_nominal.py --table Outputs/modeling_table_flagged.csv --out-dir Outputs/models
+#    deps:
+#      - src/derive_nominal.py
+#      - Outputs/modeling_table_flagged.csv
+#    outs:
+#      - Outputs/models/nominal_by_config.csv
+
+#  precompute_explanations:
+#    cmd: python src/precompute_explanations.py --feat-dir Outputs/by_type --out-dir Outputs/models
+#    deps:
+#      - src/precompute_explanations.py
+#      - src/step05c_nctr_model.py
+#      - Outputs/by_type/PCA_features.csv
+#      - Outputs/by_type/PCS_features.csv
+#    outs:
+#      - Outputs/models/PCA_explanations.csv
+#      - Outputs/models/PCS_explanations.csv
+
+#  train_and_save_models:
+#    cmd: python src/train_and_save_models.py --feat-dir Outputs/by_type --out-dir api/model_artifacts
+#    deps:
+#      - src/train_and_save_models.py
+#      - src/step05c_nctr_model.py
+#      - Outputs/by_type/PCA_features.csv
+#      - Outputs/by_type/PCS_features.csv
+#    outs:
+#      - api/model_artifacts/PCA_optionA.joblib
+#      - api/model_artifacts/PCS_optionA.joblib
+
+#  nc_optimizer:
+#    cmd: python src/nc_optimizer.py --data-dir Datasets --out-dir Outputs/models --min-yield 0.90
+#    deps:
+#      - src/nc_optimizer.py
+#      - Datasets/Laser.xlsx
+#      - Datasets/Substrate.xls
+#      - Datasets/Fertigungsauftrag.xls
+#      - Datasets/Selektion.xls
+#      - Datasets/Teilenummer.xls
+#    outs:
+#      - Outputs/models/nc_optimized_PCA.csv
+#      - Outputs/models/nc_optimized_PCS.csv
+#      - Outputs/models/nc_optimized_PCKL.csv
+#      - Outputs/models/nc_fixed_PCF.csv
+
+  # R0 pipeline, NC -> R0 selektion via screen printing shift
+
+  r0_00_build_full_data:
+    cmd: python src/r0/00_build_full_data.py --data-dir Datasets --out full_data.csv
+    deps:
+      - src/r0/00_build_full_data.py
+      - Datasets/Laser.xlsx
+      - Datasets/Substrate.xls
+      - Datasets/Fertigungsauftrag.xls
+      - Datasets/Selektion.xls
+      - Datasets/Siebdruck.xls
+      - Datasets/Sputtern.xls
+      - Datasets/Teilenummer.xls
+    outs:
+      - full_data.csv
+
+  r0_01_split_by_sensor:
+    cmd: python src/r0/01_split_by_sensor.py --full full_data.csv --out-dir Outputs/r0
+    deps:
+      - src/r0/01_split_by_sensor.py
+      - src/r0/r0_common.py
+      - full_data.csv
+    outs:
+      - Outputs/r0/sensor_PCA.csv
+      - Outputs/r0/sensor_PCS.csv
+      - Outputs/r0/sensor_PCKL.csv
+      - Outputs/r0/sensor_PCF.csv
+
+  r0_02_shift_features:
+    cmd: python src/r0/02_shift_features.py --in-dir Outputs/r0 --out-dir Outputs/r0
+    deps:
+      - src/r0/02_shift_features.py
+      - src/r0/r0_common.py
+      - Outputs/r0/sensor_PCA.csv
+      - Outputs/r0/sensor_PCS.csv
+      - Outputs/r0/sensor_PCKL.csv
+      - Outputs/r0/sensor_PCF.csv
+    outs:
+      - Outputs/r0/shift_PCA.csv
+      - Outputs/r0/shift_PCS.csv
+      - Outputs/r0/shift_PCKL.csv
+      - Outputs/r0/shift_PCF.csv
+      - Outputs/r0/coverage_report.csv
+
+  r0_03_shift_model:
+    cmd: python src/r0/03_shift_model.py --in-dir Outputs/r0 --out-dir Outputs/r0 --min-orders 15 --no-mlflow
+    deps:
+      - src/r0/03_shift_model.py
+      - Outputs/r0/shift_PCA.csv
+      - Outputs/r0/shift_PCS.csv
+      - Outputs/r0/shift_PCKL.csv
+    outs:
+      - Outputs/r0/shift_model_metrics.csv
+      - Outputs/r0/shift_structure_tests.csv
+
+  r0_04_nc_star:
+    cmd: python src/r0/04_nc_star.py --in-dir Outputs/r0 --out-dir Outputs/r0 --min-orders 15
+    deps:
+      - src/r0/04_nc_star.py
+      - src/r0/r0_common.py
+      - Outputs/r0/shift_model_metrics.csv
+      - Outputs/r0/shift_PCA.csv
+      - Outputs/r0/shift_PCS.csv
+      - Outputs/r0/shift_PCKL.csv
+      - Outputs/r0/shift_PCF.csv
+    outs:
+      - Outputs/r0/nc_star_recommendations.csv
+      - Outputs/r0/nc_star_summary.csv
+
+  r0_06_yield_lookup:
+    cmd: python src/r0/06_yield_lookup.py --in-dir Outputs/r0 --out-dir Outputs/r0 --min-orders 15
+    deps:
+      - src/r0/06_yield_lookup.py
+      - Outputs/r0/shift_PCA.csv
+      - Outputs/r0/shift_PCS.csv
+      - Outputs/r0/shift_PCKL.csv
+      - Outputs/r0/shift_PCF.csv
+    outs:
+      - Outputs/r0/nc_yield_lookup.csv

@@ -1,0 +1,10 @@
+cell,sd_within,shift_sd,sd_total,dominant,best_possible_yield_pct
+PCA @100 NM,0.0305,0.0483,0.0571,batch-to-batch shift,92.0
+PCA @100 NT/NM,0.0321,0.0703,0.0773,batch-to-batch shift,80.4
+PCA @1000 NM,0.0404,0.0879,0.0968,batch-to-batch shift,69.8
+PCA @1000 NT/NM,0.0279,0.0467,0.0544,batch-to-batch shift,93.4
+PCA @500 NM,0.033,0.032,0.046,within-order spread,97.0
+PCS @100 NM,0.0318,0.0436,0.0539,batch-to-batch shift,93.6
+PCS @1000 NM,0.0324,0.0872,0.093,batch-to-batch shift,71.8
+PCS @1000 T,0.0359,0.0518,0.063,batch-to-batch shift,88.7
+PCS @500 NM,0.0363,0.118,0.1234,batch-to-batch shift,58.2
